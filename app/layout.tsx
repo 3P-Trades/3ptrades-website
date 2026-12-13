@@ -12,7 +12,10 @@ import "./atlas.css";
 export const metadata: Metadata = {
   title: { default: "3P Trades | Enterprise AI & Data Engineering", template: "%s | 3P Trades" },
   description: "3P Trades builds enterprise AI agents that share context across tools. Explore workflow modernization, RAG, knowledge graphs, and agent governance in Captify.",
-  icons: { icon: "/designs/atlas.svg", apple: "/designs/atlas-touch.png" },
+  icons: {
+    icon: { url: "/designs/atlas.svg?v=orange", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/designs/atlas-touch.png?v=orange", sizes: "180x180", type: "image/png" },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
