@@ -150,6 +150,6 @@
 }
 [data-mixed="orange"] :is(.hero, .banner, .role-intro, .invitation) h1 em,
 [data-mixed="orange"] .invitation em { color: #ff6021; }
-[data-mixed="orange"] :is(.atlas-banner img, .atlas-poster, .atlas canvas) {
+[data-mixed="orange"] .atlas-banner img {
   filter: url("#atlas-orange");
 }
