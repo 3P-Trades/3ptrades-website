@@ -1,0 +1,54 @@
+.openings, .benefits { margin-block-start: 3.4rem; }
+.openings li { border-top: 1px solid var(--line); }
+.openings li:last-child { border-bottom: 1px solid var(--line); }
+.openings a {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr .6fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 2.2rem;
+}
+.openings h3 { font-size: clamp(1.25rem, .9rem + .96vw, 2rem); }
+.openings span, .benefits p, .description li { color: var(--muted); line-height: 1.65; }
+.openings a:hover { color: var(--accent); }
+.openings a:hover svg { transform: translate(3px, -3px); }
+.benefits { display: grid; gap: 3.25rem; grid-template-columns: repeat(3, 1fr); }
+.benefits > div { border-top: 1px solid var(--line); padding-top: 1.65rem; }
+.benefits p { margin-top: .8rem; }
+.role-intro {
+  padding-block: 3.4rem calc(.75 * var(--section));
+  background-image: linear-gradient(90deg, var(--night) 12%, #030509dd 52%, #03050944), url(/wave.webp);
+  background-size: cover;
+  background-position: 75% 40%;
+}
+.all-roles, .role-meta, .role-meta span { display: flex; align-items: center; gap: .65rem; }
+.all-roles { color: #c3c6cc; margin-bottom: 3rem; width: fit-content; }
+.all-roles:hover { color: var(--accent); }
+.role-intro h1 { font-size: clamp(2.7rem, 1rem + 4.7vw, 6.3rem); overflow-wrap: anywhere; }
+.role-meta { margin-block: 1.75rem 2.5rem; flex-wrap: wrap; gap: 1.5rem; }
+.description { display: grid; grid-template-columns: .9fr 1.45fr; align-items: start; gap: var(--section); }
+.description aside { position: sticky; top: 3rem; }
+.description section + section { padding-top: 3rem; margin-top: 3rem; border-top: 1px solid var(--line); }
+.description h2 { font-size: clamp(2rem, 1rem + 1.8vw, 3rem); letter-spacing: -.04em; }
+.description ul { list-style: disc; padding-left: 1.1rem; margin-top: 1.6rem; }
+.description li { margin-bottom: .75rem; padding-left: .45rem; }
+.description li::marker { color: var(--accent); }
+@media (max-width: 62rem) {
+  .openings a { grid-template-columns: 1.6fr 1fr 1.5fr auto; gap: 1rem; }
+  .openings span:nth-of-type(3) { display: none; }
+  .benefits { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 50rem) {
+  .description { grid-template-columns: 1fr; gap: 3.5rem; }
+  .description aside { position: static; }
+  .openings a { grid-template-columns: 1fr auto; gap: .24rem; padding-block: 1.65rem; }
+  .openings span { grid-column: 1; font-size: .94rem; }
+  .openings svg { grid-area: 1 / 2; }
+  .openings h3 { margin-bottom: .45rem; }
+  .role-intro { padding-top: 2rem; }
+  .role-meta { gap: .8rem; font-size: .92rem; }
+}
+@media (max-width: 38rem) {
+  .benefits { grid-template-columns: 1fr; gap: 1.8rem; }
+  .openings, .benefits { margin-block-start: 2.25rem; }
+}

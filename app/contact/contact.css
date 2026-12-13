@@ -1,0 +1,53 @@
+.contact {
+  padding-block: calc(.75 * var(--section)) var(--section);
+  border-block-end: 1px solid var(--line);
+  background-image: linear-gradient(180deg, var(--night) 22%, #030509e8 44%, transparent 86%), url(/wave.webp);
+  background-size: cover, auto 76%;
+  background-position: left bottom, 80% bottom;
+  background-repeat: no-repeat;
+}
+.contact .split > div:first-child { padding-block-start: 3.5rem; }
+.contact .lede { max-width: 42ch; }
+.contact .text-link { margin-top: 1.1rem; }
+.contact-sheet {
+  background: linear-gradient(135deg, #0d1420fa, #070a10f5);
+  border: 1px solid #afcdf837;
+  box-shadow: 0 30px 90px #0007;
+  color: var(--ink);
+  padding: clamp(1.5rem, 3.5vw, 3.6rem);
+  border-radius: 1.15rem;
+}
+.contact-sheet fieldset, .field-pair { display: grid; gap: 1.35rem; }
+.field-pair { grid-template-columns: 1fr 1fr; }
+.contact-sheet label { display: grid; gap: .6rem; font-size: .93rem; font-weight: 550; }
+.contact-sheet :is(input, textarea) {
+  background: #050910;
+  border: 1px solid #344155;
+  border-radius: .5rem;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  padding: .9rem 1rem;
+  line-height: 1.45;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.contact-sheet :is(input, textarea)::placeholder { color: #8f9bb0; }
+.contact-sheet :is(input, textarea):focus-visible { outline-width: 2px; outline-offset: 1px; }
+.contact-sheet textarea { resize: vertical; }
+.contact-sheet .challenge { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.contact-sheet .challenge input { width: 7rem; padding-block: .65rem; }
+.form-error { color: #ff9993; font-size: .92rem; margin-top: .5rem; }
+.contact-sheet small { text-align: center; color: var(--muted); }
+.confirmation { padding-block: 7rem; text-align: center; }
+.confirmation > svg { margin-inline: auto; color: var(--accent); }
+.confirmation h2 { margin-block: 1.5rem 1rem; font-size: 2.5rem; }
+.confirmation p { color: var(--muted); }
+@media (max-width: 58rem) {
+  .field-pair { grid-template-columns: 1fr; }
+}
+@media (max-width: 50rem) {
+  .contact .split > div:first-child { padding: 0; }
+  .contact { background-position: 70% bottom; background-size: auto 70%; }
+  .contact .lede { max-width: none; }
+}

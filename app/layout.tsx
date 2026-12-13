@@ -1,42 +1,23 @@
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "3P Trades | AI-First Software Development",
-  description: "3P Trades is a software development company with an AI-first approach. We build intelligent solutions for web, mobile, and AI/ML applications.",
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
+  title: { default: "3P Trades | Enterprise AI & Data Engineering", template: "%s | 3P Trades" },
+  description: "3P Trades builds enterprise AI agents that share context across tools. Explore workflow modernization, RAG, knowledge graphs, and agent governance in Captify.",
+  icons: { icon: "/mark.svg", apple: "/apple-touch-icon.png" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body
-        className={`${dmSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
-        style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
-      >
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} data-scroll-behavior="smooth">
+      <body id="top">
+        <a className="skip-link" href="#main">Skip to content</a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

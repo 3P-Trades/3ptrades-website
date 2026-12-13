@@ -1,0 +1,78 @@
+.catalog {
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 1fr) 2.45fr;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 6rem);
+}
+.catalog nav {
+  position: sticky;
+  top: 1.5rem;
+  max-block-size: calc(100dvh - 3rem);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding-inline-end: .45rem;
+}
+.catalog nav p {
+  font: 500 .73rem/1.5 var(--font-geist-mono), monospace;
+  letter-spacing: .07em;
+  color: #ddecff;
+  text-transform: uppercase;
+  margin-block-end: .65rem;
+}
+.catalog nav div + div { margin-block-start: 1.2rem; }
+.catalog nav a {
+  display: flex;
+  align-items: center;
+  padding-block: .48rem;
+  border-bottom: 1px solid var(--line);
+  gap: .95rem;
+  font-weight: 450;
+  font-size: .948rem;
+  color: var(--muted);
+  letter-spacing: -.015em;
+}
+.catalog nav a:hover { color: white; }
+.catalog nav a span, .service-icon span { font: 450 .75rem var(--font-geist-mono), monospace; color: var(--accent); }
+.service-detail {
+  scroll-margin-block-start: 1.5rem;
+  padding: clamp(1.5rem, 3.2vw, 3.5rem);
+  background: radial-gradient(ellipse at top left, #102140aa, transparent 45%), var(--panel);
+  border-radius: 1.15rem;
+  border: 1px solid var(--line);
+}
+.service-detail + .service-detail { margin-block-start: 1.55rem; }
+.service-detail:target { border-color: #376aba; }
+.service-icon { display: flex; align-items: center; justify-content: space-between; margin-block-end: 1.65rem; }
+.service-icon svg { width: 2.25rem; height: 2.25rem; stroke-width: 1.4; color: var(--accent); }
+.service-detail h2 { font-size: clamp(1.95rem, 1.2rem + 1.76vw, 3.4rem); }
+.service-detail .body-copy { max-inline-size: none; font-size: clamp(1rem, .85rem + .34vw, 1.17rem); }
+.service-actions { display: flex; flex-wrap: wrap; gap: .2rem 2rem; margin-block-start: 2rem; border-top: 1px solid var(--line); padding-block-start: 1.25rem; }
+.service-actions .text-link { margin-block-start: 0; }
+.service-actions .text-link:last-child { color: #d5ddeb; }
+.service-actions .text-link:last-child:hover { color: #fff; }
+.service-detail ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .85rem 1.65rem;
+  margin-block: 2rem .5rem;
+  font-size: .965rem;
+}
+.service-detail li { display: flex; align-items: baseline; gap: .6rem; }
+.service-detail li svg { flex: none; position: relative; top: .2rem; color: var(--accent); }
+@media (max-width: 60rem) {
+  .catalog { grid-template-columns: minmax(0, 1fr); }
+  .catalog nav { position: static; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.7rem; max-block-size: none; }
+  .catalog nav div + div { margin-block-start: 0; }
+  .catalog nav a { gap: .5rem; font-size: .87rem; }
+}
+@media (max-width: 48rem) {
+  .catalog nav { grid-template-columns: 1fr; }
+  .catalog nav div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .95rem; }
+  .catalog nav p { grid-column: 1 / -1; margin-block-end: .25rem; }
+  .catalog nav a span { display: none; }
+}
+@media (max-width: 40rem) {
+  .service-detail ul { grid-template-columns: 1fr; gap: .7rem; }
+  .service-actions { flex-direction: column; align-items: start; }
+  .service-detail { padding: 1.35rem; }
+}
