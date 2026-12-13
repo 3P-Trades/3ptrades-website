@@ -1,4 +1,4 @@
-/* The selected Atlas theme keeps the navigation and full-bleed banners in deep ink.
+/* Only the mixed Atlas previews have light content. The main site uses Atlas Dark.
    Redefine derived tokens on each light surface, where their colors are resolved. */
 [data-mixed] main { background: #fff; }
 [data-mixed] main > :not(.hero, .banner, .role-intro, .invitation, .contact),
@@ -118,8 +118,7 @@
   [data-design="atlas"] .banner .atlas-banner img { object-fit: cover; object-position: right center; }
   [data-design="atlas"] :is(.banner-network,.banner-layers) .atlas-banner { max-width: 35rem; margin-bottom: 1.25rem; }
 }
-/* Relay's orange on the mixed Atlas surfaces. The mint palette is preserved
-   for comparison on /designs/atlas-mint and for the all-dark preview. */
+/* Keep the orange site palette available for comparison on /designs/atlas-orange. */
 [data-mixed="orange"] {
   --night: #101010;
   --panel: #211c18;

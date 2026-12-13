@@ -21,7 +21,7 @@
 .review header b { margin-right: auto; }
 .review header { gap: 1.5rem; }
 .review header a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.review header .selected-preview { background: #ff6327; color: #190e09; border-radius: .46rem; padding: .7rem 1rem; }
+.review header .selected-preview { background: var(--atlas-mint); color: #061111; border-radius: .46rem; padding: .7rem 1rem; }
 .review-pages { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
 .review-pages button {
   padding: .55rem 1.05rem;

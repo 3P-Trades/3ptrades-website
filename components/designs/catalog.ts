@@ -9,6 +9,14 @@ export const directions = [
 
 export type Design = typeof directions[number]["id"];
 
-export function designById(id: string) {
-  return directions.find(d => d.id === (id === "atlas-dark" || id === "atlas-mint" ? "atlas" : id));
+type SiteDesign = { id: Design; name: string; mixed?: "mint" | "orange" };
+
+export function designById(id: string): SiteDesign | undefined {
+  switch (id) {
+    case "atlas":
+    case "atlas-dark": return { id: "atlas", name: "Atlas Dark" };
+    case "atlas-mint": return { id: "atlas", name: "Atlas Mint", mixed: "mint" };
+    case "atlas-orange": return { id: "atlas", name: "Atlas Orange", mixed: "orange" };
+    default: return directions.find(d => d.id === id);
+  }
 }

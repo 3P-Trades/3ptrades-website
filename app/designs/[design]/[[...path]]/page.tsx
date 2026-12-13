@@ -19,7 +19,7 @@ const pages = { home: Home, about: About, services: Services, work: Work, career
 
 export async function generateMetadata({ params }: Props) {
   const { design, path = [] } = await params;
-  const label = design === "atlas-dark" ? "Atlas Dark" : design === "atlas-mint" ? "Atlas Mint" : designById(design)?.name ?? "Original";
+  const label = designById(design)?.name ?? "Original";
   return { title: label + " · " + (path[0] ?? "home") };
 }
 

@@ -41,8 +41,8 @@ export function createScene(
   let time = duration / 4;
   const density = { value: 85 };
   scene.background = new THREE.Color(0x081819);
-  // Both custom shaders write display RGB directly. Share the orange across the sphere and halo.
-  const selectedColor = new THREE.Color(1, .30, .05);
+  // The sphere and halo shaders both write display RGB directly.
+  const selectedColor = new THREE.Color(.06, 1, .46);
   const graph = knowledgeGraph(scene, anchors.length, selectedColor);
   const nodes = anchors.map(({ x, y, depth, radius, id }) => {
     const scale = (18-depth)/18;
@@ -95,7 +95,7 @@ export function createScene(
     nodes.forEach((node, i) => {
       const { origin, radius, scale, halo } = node;
       const wave = (t-duration/4)*.85 + i * 1.75;
-      // A pulse can reach several destinations. Only the current task gets the orange highlight.
+      // A pulse can reach several destinations. Only the current task gets the selection highlight.
       const selected = focus < 0 ? anchors[i].id === steps[index].active : i === focus;
       node.selection.value += (Number(selected) - node.selection.value) * (playing ? .3 : 1);
       const receiving = routes.some(r => r.to === i && r.signalAt.value >= 0);

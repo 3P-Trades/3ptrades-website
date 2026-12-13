@@ -7,6 +7,8 @@
 @import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "@fontsource/barlow-condensed/latin-600.css";
 
+:root { --atlas-mint: #79f3c3; }
+
 /* Each direction has a complete palette, type scale and component geometry. */
 [data-design] {
   --mono: var(--font-geist-mono), monospace;
@@ -102,7 +104,7 @@
   --panel: #0d201f;
   --ink: #edfffa;
   --muted: #a2bbb5;
-  --accent: #79f3c3;
+  --accent: var(--atlas-mint);
   --mark: #62ecbc;
   --corner: .55rem;
   --display: "Space Grotesk Variable", sans-serif;

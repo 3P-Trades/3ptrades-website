@@ -15,11 +15,11 @@ export function SiteShell({ children, header, footer }: { children: ReactNode; h
   const pathname = usePathname();
   if (pathname === "/designs") return <main id="main">{children}</main>;
   const id = pathname.startsWith("/designs/") ? pathname.split("/")[2] : "atlas";
-  const design = designById(id)?.id;
+  const { id: design, mixed } = designById(id) ?? {};
   return (
     <DesignContext.Provider value={design}>
-      <div data-design={design} data-mixed={id === "atlas" ? "orange" : id === "atlas-mint" ? "mint" : undefined}>
-        {id === "atlas" && (
+      <div data-design={design} data-mixed={mixed}>
+        {mixed === "orange" && (
           <svg width="0" height="0" aria-hidden style={{ position: "absolute" }}>
             <defs>
               <filter id="atlas-orange" colorInterpolationFilters="sRGB">

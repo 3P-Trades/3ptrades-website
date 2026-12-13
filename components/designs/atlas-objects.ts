@@ -27,7 +27,7 @@ export function knowledgeGraph(scene: THREE.Scene, count: number, selectedColor:
         float gloss = pow(max(0.,dot(n,normalize(eye+vec3(-.53,.78,.23)))),62.);
         float reflection = pow(max(dot(n, normalize(vec3(.48,-.75,.26))),0.), 5.);
         vec3 base = tint * (.17 + .68*sun + .24*reflection + 1.1*rim);
-        vec3 specular = vec3(.87,1.,.98) * (.83*gloss + .32*rim + .16*sun*sun);
+        vec3 specular = vec3(1.,.97,.9) * (.83*gloss + .32*rim + .16*sun*sun);
         gl_FragColor = vec4(base + specular, 1.);
       }
     `,
@@ -48,7 +48,7 @@ export function knowledgeGraph(scene: THREE.Scene, count: number, selectedColor:
       const a = (k + rand()*.56) * Math.PI*2/satellites + i;
       const r = (i ? .82 : 1.23) + rand()*.80;
       offsets.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r*.92,rand()*3.35-2.03));
-      spheres.setColorAt(j, new THREE.Color(.27+rand()*.24,.68+rand()*.29,.7+rand()*.29).multiplyScalar(.37+rand()*.54));
+      spheres.setColorAt(j, new THREE.Color(.88+rand()*.12,.34+rand()*.31,.08+rand()*.17).multiplyScalar(.42+rand()*.57));
       edges.push(i,j,j,first+(k+1)%satellites);
     }
   }
@@ -62,7 +62,7 @@ export function knowledgeGraph(scene: THREE.Scene, count: number, selectedColor:
   links.setAttribute("position",coords);
   links.setIndex(edges);
   const lines = new THREE.LineSegments(links,new THREE.LineBasicMaterial({
-    color: 0x67dbc7, opacity: .36, transparent: true, depthWrite: false,
+    color: 0xff914a, opacity: .4, transparent: true, depthWrite: false,
   }));
   lines.frustumCulled = false;
   scene.add(lines);
@@ -78,8 +78,8 @@ export function knowledgeGraph(scene: THREE.Scene, count: number, selectedColor:
   }
   return {
     setNode(i: number, center: THREE.Vector3, radius: number, t: number, selection: number) {
-      const tint = i === 0 ? color.setRGB(.22,1.,.74)
-        : i % 2 ? color.setRGB(.3,.85,1.) : color.setRGB(.38,.98,.81);
+      const tint = i === 0 ? color.setRGB(1.32,.47,.08)
+        : i % 2 ? color.setRGB(1.22,.55,.14) : color.setRGB(1.22,.39,.08);
       spheres.setColorAt(i, tint.lerp(selectedColor, selection).multiplyScalar(1 + selection * .4));
       vertices[i].copy(center);
       place(i,radius);

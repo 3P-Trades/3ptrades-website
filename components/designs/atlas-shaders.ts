@@ -20,7 +20,7 @@ export const pathFragment = /* glsl */ `
     float r = length(gl_PointCoord - .5) * 2.;
     if (r >= 1.) discard;
     float falloff = mix(1. - r, pow(1. - r, 5.), flare);
-    vec3 light = mix(vec3(.17,.86,.72), vec3(.82,1.,.88), clamp(brightness*.83,0.,1.));
+    vec3 light = mix(vec3(1.,.34,.055), vec3(1.,.85,.61), clamp(brightness*.83,0.,1.));
     gl_FragColor = vec4(light, falloff * brightness);
   }
 `;
@@ -40,7 +40,7 @@ export const haloFragment = /* glsl */ `
   void main(){
     float d = length(vUv - .5) * 2.;
     float intensity = max(0., 1. - d);
-    vec3 glow = mix(vec3(.03,.86,.61), selectedColor, selection);
+    vec3 glow = mix(vec3(1.,.32,.045), selectedColor, selection);
     gl_FragColor = vec4(glow, intensity*intensity*strength);
   }
 `;

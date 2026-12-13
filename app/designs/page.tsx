@@ -17,8 +17,9 @@ export default function Gallery() {
         <header>
           <b>3P Trades</b>
           <a href={`/designs/original${path}`} target="_blank" rel="noopener">Original <ArrowUpRight size={15} /></a>
-          <a href={`/designs/atlas-mint${path}`} target="_blank" rel="noopener">Atlas · Mint <ArrowUpRight size={15} /></a>
-          <a className="selected-preview" href={path || "/"} target="_blank" rel="noopener">Atlas · Orange <ArrowUpRight size={15} /></a>
+          <a href={`/designs/atlas-mint${path}`} target="_blank" rel="noopener">Mint mix <ArrowUpRight size={15} /></a>
+          <a href={`/designs/atlas-orange${path}`} target="_blank" rel="noopener">Orange mix <ArrowUpRight size={15} /></a>
+          <a className="selected-preview" href={path || "/"} target="_blank" rel="noopener">Atlas · Dark <ArrowUpRight size={15} /></a>
         </header>
         <h1>Design directions</h1>
         <p>Pick a page to compare. Each preview opens in its own tab and keeps your chosen design as you browse.</p>
