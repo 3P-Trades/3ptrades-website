@@ -18,11 +18,11 @@ const nodes = [
 ] as const satisfies readonly (Anchor & { id: ProductId; label: string })[];
 
 const steps: WorkflowStep[] = [
-  { text: "Support drafts ticket #42 for a missing CSV column.", links: [["support","agents"]] },
-  { text: "Agents find the export rules and the task owner.", links: [["agent-context","agents"],["ontology","agents"]] },
-  { text: "After approval, Tracker proposes a fix for #42.", links: [["agents","tracker"]] },
-  { text: "Workbench flags a change that needs QA review.", links: [["tracker","workbench"]] },
-  { text: "Timekeeping asks how long the fix for #42 took.", links: [["workbench","timekeeping"]] },
+  { active: "support", text: "Support drafts ticket #42 for a missing CSV column.", links: [["support","agents"]] },
+  { active: "agents", text: "Agents find the export rules and the task owner.", links: [["agent-context","agents"],["ontology","agents"]] },
+  { active: "tracker", text: "After approval, Tracker proposes a fix for #42.", links: [["agents","tracker"]] },
+  { active: "workbench", text: "Workbench flags a change that needs QA review.", links: [["tracker","workbench"]] },
+  { active: "timekeeping", text: "Timekeeping asks how long the fix for #42 took.", links: [["workbench","timekeeping"]] },
 ];
 
 export function Atlas() {

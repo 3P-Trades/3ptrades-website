@@ -5,7 +5,7 @@ import * as shader from "./atlas-shaders";
 import type { ProductId } from "@/lib/services";
 
 export type Anchor = { id: ProductId; x: number; y: number; depth: number; radius: number };
-export type WorkflowStep = { text: string; links: [ProductId, ProductId][] };
+export type WorkflowStep = { active: ProductId; text: string; links: [ProductId, ProductId][] };
 export type SceneControl = {
   go: (index: number) => void;
   play: (playing: boolean) => void;
@@ -41,16 +41,18 @@ export function createScene(
   let time = duration / 4;
   const density = { value: 85 };
   scene.background = new THREE.Color(0x081819);
-  const graph = knowledgeGraph(scene,anchors.length);
+  // Both custom shaders write display RGB directly. Share the orange across the sphere and halo.
+  const selectedColor = new THREE.Color(1, .30, .05);
+  const graph = knowledgeGraph(scene, anchors.length, selectedColor);
   const nodes = anchors.map(({ x, y, depth, radius, id }) => {
     const scale = (18-depth)/18;
     const origin = new THREE.Vector3((x-.5)*12*scale, (.5-y)*10*scale, depth);
-    const strength = { value: .25 };
+    const strength = { value: .25 }, selection = { value: 0 };
     const side = id === "agents" ? 6 : 3.5;
     const halo = new THREE.Mesh(new THREE.PlaneGeometry(side,side),
-      material(shader.haloVertex,shader.haloFragment,{strength}));
+      material(shader.haloVertex,shader.haloFragment,{strength,selection,selectedColor: { value: selectedColor }}));
     scene.add(halo);
-    return { origin, position: new THREE.Vector3(), halo, radius, scale, strength, active: 0 };
+    return { origin, position: new THREE.Vector3(), halo, radius, scale, strength, selection };
   });
 
   const path = signalPath();
@@ -93,20 +95,20 @@ export function createScene(
     nodes.forEach((node, i) => {
       const { origin, radius, scale, halo } = node;
       const wave = (t-duration/4)*.85 + i * 1.75;
-      const sending = routes.some(r => r.from === i && r.strength.value > 1);
-      const receiving = routes.some(r => r.to === i && r.strength.value > 1);
-      const selected = focus < 0 ? sending || receiving : i === focus;
+      // A pulse can reach several destinations. Only the current task gets the orange highlight.
+      const selected = focus < 0 ? anchors[i].id === steps[index].active : i === focus;
+      node.selection.value += (Number(selected) - node.selection.value) * (playing ? .3 : 1);
+      const receiving = routes.some(r => r.to === i && r.signalAt.value >= 0);
       const arrival = receiving ? Math.exp(-Math.abs(pulse-.89)*10) : 0;
-      const target = (selected ? 1 : 0) + arrival;
-      node.active += (target-node.active) * (playing ? .2 : 1);
-      node.strength.value = (i === 0 ? .53 : .17) + node.active * .34;
+      const emphasis = node.selection.value + arrival;
+      node.strength.value = (i === 0 ? .53 : .17) + emphasis * .45;
       node.position.copy(origin);
       node.position.y += .095 * Math.sin(wave);
       node.position.x += .085 * Math.cos(wave);
       node.position.z += .18 * Math.sin(wave*.78);
       halo.position.copy(node.position);
       halo.quaternion.copy(camera.quaternion);
-      graph.setNode(i,node.position,scale*radius*(1+.095*node.active),t,node.active);
+      graph.setNode(i,node.position,scale*radius*(1+.095*emphasis),t,node.selection.value);
       position.copy(node.position).project(camera);
       const left = THREE.MathUtils.clamp(.5 + position.x*.7, .18, .843);
       const offset = width < 550 ? .071 : .052;

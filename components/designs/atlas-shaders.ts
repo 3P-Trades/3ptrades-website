@@ -34,11 +34,13 @@ export const haloVertex = /* glsl */ `
   }
 `;
 export const haloFragment = /* glsl */ `
-  uniform float strength;
+  uniform float strength, selection;
+  uniform vec3 selectedColor;
   varying vec2 vUv;
   void main(){
     float d = length(vUv - .5) * 2.;
     float intensity = max(0., 1. - d);
-    gl_FragColor = vec4(.03,.86,.61, intensity*intensity*strength);
+    vec3 glow = mix(vec3(.03,.86,.61), selectedColor, selection);
+    gl_FragColor = vec4(glow, intensity*intensity*strength);
   }
 `;

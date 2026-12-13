@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 // One instanced sphere mesh and a single line buffer for the entire knowledge
 // graph. The small, unlabelled nodes give the camera depth without adding UI.
-export function knowledgeGraph(scene: THREE.Scene, count: number) {
+export function knowledgeGraph(scene: THREE.Scene, count: number, selectedColor: THREE.Color) {
   const satellites = 5;
   const total = count * (satellites + 1);
   const geometry = new THREE.SphereGeometry(1, 40, 28);
@@ -77,10 +77,10 @@ export function knowledgeGraph(scene: THREE.Scene, count: number) {
     coords.setXYZ(i,p.x,p.y,p.z);
   }
   return {
-    setNode(i: number, center: THREE.Vector3, radius: number, t: number, light: number) {
+    setNode(i: number, center: THREE.Vector3, radius: number, t: number, selection: number) {
       const tint = i === 0 ? color.setRGB(.22,1.,.74)
         : i % 2 ? color.setRGB(.3,.85,1.) : color.setRGB(.38,.98,.81);
-      spheres.setColorAt(i,tint.multiplyScalar(1 + light*.37));
+      spheres.setColorAt(i, tint.lerp(selectedColor, selection).multiplyScalar(1 + selection * .4));
       vertices[i].copy(center);
       place(i,radius);
       spin.set(.31*Math.sin(.57*t+i),.39*Math.cos(.46*t+i),.15*Math.sin(.58*t+i));
