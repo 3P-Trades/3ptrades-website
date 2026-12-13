@@ -1,0 +1,155 @@
+/* The selected Atlas theme keeps the navigation and full-bleed banners in deep ink.
+   Redefine derived tokens on each light surface, where their colors are resolved. */
+[data-mixed] main { background: #fff; }
+[data-mixed] main > :not(.hero, .banner, .role-intro, .invitation, .contact),
+[data-mixed] .contact-sheet {
+  color-scheme: light;
+  --night: #fff;
+  --ink: #0a2420;
+  --panel: #f2f8f6;
+  --muted: #48625d;
+  --accent: #00684f;
+  --blue: var(--accent);
+  --mark: #0d9475;
+  --key: #075744;
+  --on-key: #fff;
+  --edge: #718a84;
+  --line: #d2e2dc;
+  --tint: #def5ec;
+  background-color: var(--night);
+  color: var(--ink);
+}
+[data-mixed] .hero { min-height: clamp(35rem,44.5vw,49rem); }
+[data-mixed] .hero h1 { letter-spacing: -.047em; }
+[data-mixed] .banner { background: radial-gradient(ellipse at 75% 50%, var(--ambient, #0d2c28), transparent 55%), var(--night); }
+[data-mixed] :is(.role-intro, .invitation) {
+  background: radial-gradient(ellipse at 85% 45%, var(--spot, #103b34), transparent 63%), var(--night);
+}
+[data-mixed] .role-intro { border-bottom: 1px solid var(--line); }
+[data-mixed] .capabilities { padding-block-start: clamp(3.5rem,5.1vw,6rem); }
+[data-mixed] main > :not(.hero,.banner,.contact,.role-intro) .eyebrow::before { box-shadow: 0 0 0 4px var(--tint); }
+[data-mixed] .capability { background: var(--night); border-radius: 1rem; }
+[data-mixed] .capability-illust {
+  background: radial-gradient(color-mix(in srgb, var(--accent) 14%, transparent) .85px, transparent 1px) center/14px 14px, var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+[data-mixed] .capability-illust h3 { line-height: 1.15; max-width: 49%; }
+[data-mixed] .capability a { min-height: 4.1rem; font-weight: 495; }
+[data-mixed] .capability a span { font-weight: 400; font-size: .82rem; }
+[data-mixed] .capability a:hover { background: transparent; text-decoration: underline; text-underline-offset: .26em; }
+[data-mixed] :is(.workflow, .studio-panel) { background: var(--panel); }
+[data-mixed] :is(.service-detail, .project, .example, .flow-example, .contact-sheet, .semantic-link, .process-map) {
+  border-radius: 1rem;
+  box-shadow: 0 10px 32px #38201309;
+}
+[data-mixed] :is(.flow-example, .semantic-link, .service-detail, .project) { background: var(--night); }
+[data-mixed] .flow-example .flow-bar { background: var(--panel); border-radius: 1rem 1rem 0 0; }
+[data-mixed] .flow-map button[aria-pressed=true] { background: white; box-shadow: 0 3px 20px #3922130b; }
+[data-mixed] .semantic-link:hover { background: var(--tint); }
+[data-mixed] .service-detail li { background: var(--panel); }
+[data-mixed] .example { background: var(--panel); }
+[data-mixed] .project:target, [data-mixed] .service-detail:target { border-color: var(--mark); }
+[data-mixed] .project-heading h2, [data-mixed] .flow-map button { color: var(--ink); }
+[data-mixed] .work-links a:not(.text-link) { background: var(--night); }
+[data-mixed] .work-links a:not(.text-link):hover { background: var(--tint); }
+[data-mixed] .contact { isolation: isolate; overflow: clip; background: var(--sheet, #f2f8f6); }
+[data-mixed] .contact .split > div:first-child { position: relative; padding-block-start: 0; }
+/* The banner follows the copy height even when the form shows a shorter confirmation. */
+[data-mixed] .contact .split > div:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10rem -100vw -4rem;
+  background: radial-gradient(ellipse at 68% 60%, var(--spot, #103b34), transparent 38%), var(--night);
+}
+[data-mixed] .contact > .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+[data-mixed] .contact-sheet {
+  background: var(--night);
+  border-color: var(--line);
+  box-shadow: 0 14px 44px #10090514;
+}
+[data-mixed] .form-error { color: #ac1b32; }
+[data-mixed] .invitation { position: relative; overflow: clip; }
+[data-mixed] .invitation::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) .85px, transparent 1px) center / 14px 14px;
+  mask-image: linear-gradient(90deg, transparent 28%, #000, transparent 94%);
+}
+[data-mixed] .invitation .wrap { position: relative; }
+@media (min-width: 50.01rem) and (max-width: 70rem) {
+  [data-mixed] .contact > .wrap { gap: 2rem; }
+}
+@media (max-width: 50rem) {
+  [data-mixed] .hero { min-height: auto; }
+  [data-mixed] .contact > .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+/* The artwork carries through to the edge while the copy stays on a quiet background. */
+[data-design="atlas"] .atlas-banner {
+  position: absolute;
+  inset: 0;
+  max-width: 116rem;
+  margin-inline: auto;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent 44%, #000 57%);
+}
+[data-design="atlas"] .atlas-banner img { object-position: 53% center; }
+@media (min-width: 50.01rem) {
+  [data-design="atlas"] .banner .lede { max-width: min(40vw, 36rem); }
+  [data-design="atlas"] .banner-graph .atlas-banner { inset-inline-start: 6%; }
+  [data-design="atlas"] :is(.banner-network,.banner-layers) .atlas-banner { inset-block: 5%; }
+}
+[data-design="atlas"] :is(.banner-network,.banner-layers) .atlas-banner img {
+  object-fit: contain;
+  object-position: 76% center;
+}
+@media (min-width: 116rem) {
+  [data-design="atlas"] .atlas-banner { mask-image: linear-gradient(90deg, transparent 44%, #000 57% 86%, transparent); }
+}
+@media (max-width: 50rem) {
+  [data-design="atlas"] .banner { padding-block-end: 0; gap: 1.5rem; }
+  [data-design="atlas"] .atlas-banner {
+    position: relative;
+    width: 100%;
+    height: min(68vw, 24rem);
+    mask-image: linear-gradient(transparent, #000 12%);
+  }
+  [data-design="atlas"] .banner .atlas-banner img { object-fit: cover; object-position: right center; }
+  [data-design="atlas"] :is(.banner-network,.banner-layers) .atlas-banner { max-width: 35rem; margin-bottom: 1.25rem; }
+}
+/* Relay's orange on the mixed Atlas surfaces. The mint palette is preserved
+   for comparison on /designs/atlas-mint and for the all-dark preview. */
+[data-mixed="orange"] {
+  --night: #101010;
+  --panel: #211c18;
+  --ink: #fffaf6;
+  --muted: #c7c0bb;
+  --accent: #ff7038;
+  --key: #ff652a;
+  --mark: #f95515;
+  --on-key: #180e08;
+  --ambient: #311f18;
+  --spot: #432214;
+  --sheet: #f8f7f4;
+}
+[data-mixed="orange"] main > :not(.hero, .banner, .role-intro, .invitation, .contact),
+[data-mixed="orange"] .contact-sheet {
+  --ink: #201c19;
+  --panel: var(--sheet);
+  --muted: #635c57;
+  --accent: #b13a10;
+  --mark: #f95515;
+  --key: #ad360a;
+  --edge: #95867a;
+  --line: #e6dfd9;
+  --tint: #ffede2;
+}
+[data-mixed="orange"] .hero {
+  background: radial-gradient(ellipse at 74% 44%, #301c13, transparent 56%), var(--night);
+}
+[data-mixed="orange"] :is(.hero, .banner, .role-intro, .invitation) h1 em,
+[data-mixed="orange"] .invitation em { color: #ff6021; }
+[data-mixed="orange"] :is(.atlas-banner img, .atlas-poster, .atlas canvas) {
+  filter: url("#atlas-orange");
+}

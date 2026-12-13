@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useSitePath } from "@/components/designs/site";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { Brand } from "@/components/brand";
 
@@ -15,7 +14,7 @@ const pages = [
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  const { pathname } = useSitePath();
   const menu = useRef<HTMLDialogElement>(null);
   const links = pages.map(([href, title]) => {
     const active = pathname === href || pathname.startsWith(href + "/");

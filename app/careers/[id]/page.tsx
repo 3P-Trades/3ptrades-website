@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/designs/site";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, MapPin } from "lucide-react";
 import { Openings } from "@/components/openings";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/designs/site";
 import { Library, ScanText, Images, UsersRound, ArrowRight, BookOpenText, Boxes, BrainCircuit, Clock3, DatabaseZap, Network, ShieldCheck, SlidersHorizontal, GitPullRequest, Headset, Waypoints, ListTodo } from "lucide-react";
 import { services, type ProductId } from "@/lib/services";
 

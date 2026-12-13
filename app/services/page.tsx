@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/designs/site";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Banner, CallToAction } from "@/components/studio";
 import { ProductIcon } from "@/components/work-links";

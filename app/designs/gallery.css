@@ -1,0 +1,45 @@
+.review { color-scheme: light; min-height: 100svh; background: #f6f6f3; color: #1a1b1e; padding-block: 1.6rem 4rem; }
+.review-content { width: min(91%, 95rem); margin-inline: auto; }
+.review header, .review-title, .review header a { display: flex; align-items: center; gap: .65rem; }
+.review header { justify-content: space-between; border-block-end: 1px solid #d8d9d4; padding-block-end: 1.3rem; }
+.review header b { font-size: 1.25rem; letter-spacing: -.05em; }
+.review header a { font-size: .88rem; font-weight: 500; }
+.review h1 { font-size: clamp(2.25rem, 4vw, 4.25rem); margin-block: 2.5rem .7rem; }
+.review p { color: #5c6065; }
+.review-section { margin-block-start: 2.1rem; }
+.review h2 { color: #515558; text-transform: uppercase; font: 550 .82rem var(--font-geist-mono), monospace; letter-spacing: .1em; margin-block-end: 1rem; }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.45rem; }
+.review-grid a { display: block; }
+.review-cover { aspect-ratio: 16/9; background: center / cover; border-radius: .7rem; box-shadow: 0 0 0 1px #16181f18, 0 5px 15px #03091608; }
+.review-grid a:hover .review-cover { outline: 2px solid currentColor; outline-offset: 3px; }
+.review-title { margin-block: 1rem .2rem; }
+.review-title span { width: .78rem; height: .78rem; border-radius: 50%; }
+.review h3 { font-size: 1.3rem; font-weight: 590; }
+.review-title svg { margin-inline-start: auto; }
+.review-grid p { font-size: .91rem; }
+@media (max-width: 52rem) { .review-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.review header b { margin-right: auto; }
+.review header { gap: 1.5rem; }
+.review header a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.review header .selected-preview { background: #ff6327; color: #190e09; border-radius: .46rem; padding: .7rem 1rem; }
+.review-pages { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.review-pages button {
+  padding: .55rem 1.05rem;
+  font-size: .91rem;
+  border: 1px solid #babcb8;
+  border-radius: .4rem;
+  font-weight: 500;
+}
+.review-pages button:hover { background: white; }
+.review-pages [aria-pressed=true] { background: #1c211f; color: white; border-color: #1c211f; text-decoration: underline; text-underline-offset: .3em; }
+.review-pages [aria-pressed=true]:hover { color: #1c211f; }
+.review-cover { overflow: hidden; }
+.review-cover img { width: 100%; height: auto; }
+@media (max-width: 38rem) {
+  .review header { gap: .65rem; flex-wrap: wrap; }
+  .review header a { font-size: .78rem; gap: .3rem; }
+  .review header .selected-preview { padding: .6rem .65rem; }
+  .review header b { font-size: 1rem; width: 100%; }
+  .review-pages { display: grid; grid-template-columns: repeat(3,1fr); }
+  .review-pages button { padding-inline: .6rem; }
+}

@@ -1,3 +1,4 @@
+import { ArtworkSlot } from "@/components/designs/graphics";
 import Image from "next/image";
 import { ArrowRight, CirclePlay } from "lucide-react";
 import { NetworkMotion } from "@/components/network-motion";
@@ -20,12 +21,14 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero-art">
-        <div className="network">
-          <Image alt="" src="/network.webp" width={1860} height={846} unoptimized loading="eager" fetchPriority="high" />
+      <ArtworkSlot name="hero">
+        <div className="hero-art">
+          <div className="network">
+            <Image alt="" src="/network.webp" width={1860} height={846} unoptimized loading="eager" fetchPriority="high" />
+          </div>
+          <NetworkMotion />
         </div>
-        <NetworkMotion />
-      </div>
+      </ArtworkSlot>
     </section>
   );
 }

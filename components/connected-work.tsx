@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/designs/site";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, GitPullRequest, Headset, ListTodo, Timer, Waypoints } from "lucide-react";
 

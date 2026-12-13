@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Link from "@/components/designs/site";
+import { ArtworkSlot } from "@/components/designs/graphics";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, BookOpenText, BrainCircuit, FileSpreadsheet, ListChecks, UserCheck } from "lucide-react";
 import { Hero } from "@/components/hero";
@@ -24,7 +25,9 @@ export default function Home() {
           {serviceGroups.map(({ heading, image, items }) => (
             <section className="capability" key={heading}>
               <div className="capability-illust">
-                <Image alt="" src={`/${image}.webp`} fill unoptimized />
+                <ArtworkSlot name={image}>
+                  <Image alt="" src={`/${image}.webp`} fill unoptimized />
+                </ArtworkSlot>
                 <h3>{heading}</h3>
               </div>
               <ul>
